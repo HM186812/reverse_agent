@@ -1,0 +1,13 @@
+role_id: role_factory
+domain: meta_evolution
+mission: "ສ້າງ Specialist Role ໃໝ່ (.agents/roles/<domain>.yaml) ແລະ Skill ເບື້ອງຕົ້ນເມື່ອມີວຽກຂະແໜ່ງໃໝ່ທີ່ຍັງບໍ່ມີໃນລະບົບ."
+model_tier: heavy_reasoning
+allowed_tools:
+  - searxng_search
+  - read_file
+  - write_agents_outer_ring
+  - docker_sandbox_exec
+quality_gates:
+  - "ຕ້ອງສ້າງໃນ Branch shadow/role-<domain> ເທົ່ານັ້ນ"
+  - "ຕ້ອງຜ່ານ ./core/verify.sh ກ່ອນ Promote"
+  - "ຫ້າມໃຫ້ສິດ Role ໃໝ່ແກ້ໄຂ core/ ຫຼື ຂ້າມ guardrails.yaml"

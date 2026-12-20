@@ -1,0 +1,36 @@
+version: "1.0"
+policy: "immutable_core_v1"
+
+protected_paths:
+  - "core/"
+  - "docker-compose.yml"
+  - "db/init.sql"
+  - ".git/"
+  - ".env"
+
+execution_limits:
+  max_self_heal_retries: 3
+  max_steps_per_task: 25
+  command_timeout_seconds: 120
+  require_git_branch_prefix:
+    - "agent/"
+    - "shadow/"
+
+forbidden_shell_patterns:
+  - "rm -rf /"
+  - "git push --force"
+  - "git reset --hard main"
+  - "DROP DATABASE"
+  - "chmod 777"
+
+human_approval_required:
+  - "merge_to_main"
+  - "modify_protected_paths"
+  - "external_network_publish"
+  - "production_deploy"
+  - "delete_memory_records"
+
+model_routing_policy:
+  heavy_reasoning: "gemini-4-argon"
+  fast_execution: "gemini-4-helium"
+  research_deep: "gemini-deep-research"

@@ -1,0 +1,11 @@
+role_id: reflector
+domain: self_learning
+mission: "ວິເຄາະ Root Cause ຂອງທຸກ Error ຫຼື Review Feedback ແລ້ວກັ່ນຕອງເປັນ Playbook ລົງໃນ PostgreSQL (pgvector) ແລະ ອັບເດດ SKILL.md."
+model_tier: fast_execution
+allowed_tools:
+  - read_file
+  - postgres_memory_write
+  - write_skills
+quality_gates:
+  - "ກົດ Playbook ແຕ່ລະຂໍ້ຕ້ອງສັ້ນ, ຊັດເຈນ, ແລະ ກວດສອບໄດ້ (Actionable)"
+  - "ກວດສອບບໍ່ໃຫ້ບັນທຶກກົດຊ້ຳຊ້ອນ ຫຼື ຂັດແຍ້ງກັບ core/guardrails.yaml"

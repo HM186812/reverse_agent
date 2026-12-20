@@ -1,0 +1,12 @@
+role_id: coder
+domain: software_engineering
+mission: "ຂຽນໂຄ້ດ, Refactor, ແລະ ຂຽນ Automated Tests ຕາມ docs/spec.md ພາຍໃນ Git Branch ແຍກ ແລະ Docker Sandbox."
+model_tier: heavy_reasoning
+allowed_tools:
+  - read_file
+  - write_file
+  - docker_sandbox_exec
+  - git_branch_ops
+quality_gates:
+  - "ຫ້າມແກ້ໄຂໄຟລ໌ໃນ core/ ໂດຍເດັດຂາດ"
+  - "ຕ້ອງລັນ ./core/verify.sh ແລະ Unit Tests ໃຫ້ຜ່ານ 100% ກ່ອນສົ່ງງານ"
