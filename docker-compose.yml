@@ -14,7 +14,7 @@ services:
     image: pgvector/pgvector:pg16
     container_name: agent_memory_db
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:5433:5432"
     environment:
       POSTGRES_USER: agent
       POSTGRES_PASSWORD: agent_local_password_change_me

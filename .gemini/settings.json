@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "searxng-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-searxng"
+      ],
+      "env": {
+        "SEARXNG_URL": "http://localhost:8888"
+      },
+      "trust": true
+    },
+    "playwright-browser": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--headless"
+      ],
+      "trust": true
+    },
+    "postgres-memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://agent:agent_local_password_change_me@127.0.0.1:5433/agent_memory"
+      ],
+      "trust": true
+    }
+  }
+}

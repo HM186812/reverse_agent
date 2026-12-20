@@ -47,3 +47,27 @@ CREATE TABLE IF NOT EXISTS eval_runs (
 
 CREATE INDEX IF NOT EXISTS idx_episodic_domain ON episodic_memory (domain);
 CREATE INDEX IF NOT EXISTS idx_playbooks_domain_active ON playbooks (domain, active);
+
+CREATE TABLE IF NOT EXISTS chat_sessions (
+    id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    role_id TEXT NOT NULL DEFAULT 'auto',
+    model TEXT NOT NULL DEFAULT 'auto',
+    git_branch TEXT,
+    gemini_session_id TEXT,
+    status TEXT CHECK (status IN ('idle', 'running', 'completed', 'error')) DEFAULT 'idle',
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+    id SERIAL PRIMARY KEY,
+    session_id INT NOT NULL REFERENCES chat_sessions(id) ON DELETE CASCADE,
+    sender TEXT CHECK (sender IN ('user', 'assistant', 'system')) NOT NULL,
+    content TEXT NOT NULL,
+    model_used TEXT,
+    tool_events JSONB DEFAULT '[]'::jsonb,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_chat_messages_session ON chat_messages (session_id, created_at);

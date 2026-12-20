@@ -23,7 +23,7 @@
       "args": [
         "-y",
         "@modelcontextprotocol/server-postgres",
-        "postgresql://agent:agent_local_password_change_me@localhost:5432/agent_memory"
+        "postgresql://agent:agent_local_password_change_me@localhost:5433/agent_memory"
       ]
     }
   }
